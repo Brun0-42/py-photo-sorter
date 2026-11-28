@@ -2,17 +2,14 @@
 ifdef VERBOSE
 	ifneq ($(VERBOSE),0)
 		Q =
-		QUIET =
 	else
 		Q = @
-		QUIET = --quiet
 	endif
 else
 	Q = @
-	QUIET = --quiet
 endif
 
-VENV_DIR = $(CURDIR)/venv
+VENV_DIR = /tmp/venv
 
 .PHONY: venv test build clean help
 
@@ -23,7 +20,7 @@ help: ## Display this help message
 
 venv: ## Create a virtual env and install requirements
 	@echo "Generating virtual environment..."
-	$(Q)python3 -m virtualenv $(QUIET) $(VENV_DIR)
+	$(Q)python3 -m venv $(VENV_DIR)
 	@echo "Virtual environement generated !"
 	@echo "  -> activate venv  : source $(VENV_DIR)/bin/activate"
 	@echo "  -> deactivate venv: deactivate"

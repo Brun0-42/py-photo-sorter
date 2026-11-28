@@ -1,1 +1,5 @@
 loguru
+typer>=0.12
+rich
+pillow
+piexif

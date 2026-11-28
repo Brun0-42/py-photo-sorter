@@ -7,6 +7,11 @@ readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.12"
+typer = ">=0.12"
+rich = "*"
+loguru = "*"
+piexif = "*"
+pillow = "*"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3"
@@ -15,9 +20,6 @@ pytest-cov = "*"
 mypy = "*"
 isort = "*"
 tox = "^4.11.4"
-loguru = "*"
-piexif = "*"
-pillow = "*"
 
 [build-system]
 requires = ["poetry-core"]

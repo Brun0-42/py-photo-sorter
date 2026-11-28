@@ -31,7 +31,8 @@ class PhotoExifMetadata:
 
         try:
             with Image.open(self._file_path) as image:
-                self._exif_dict = piexif.load(image.info["exif"])
+                exif_bytes = image.info.get("exif")
+                self._exif_dict = piexif.load(exif_bytes) if exif_bytes else None
         except Exception as e:
             logger.warning(f"Error reading EXIF data ({self._file_path}): {e}")
         logger.debug(f"load {self._file_path}")
@@ -112,11 +113,18 @@ class PhotoExifMetadata:
         Writes the EXIF tag to an image.
         """
         if not self._exif_dict:
-            self._exif_dict = {}
-            self._exif_dict[exif_key] = {}
+            self._exif_dict = {
+                "0th": {},
+                "Exif": {},
+                "GPS": {},
+                "Interop": {},
+                "1st": {},
+                "thumbnail": None,
+            }
         else:
             logger.debug(f"initiale exif metadata for {self._file_path}")
 
+        self._exif_dict.setdefault(exif_key, {})
         self._exif_dict[exif_key][exif_tag] = exif_value
 
     @loguru_decorator.logger_wraps(level="DEBUG")

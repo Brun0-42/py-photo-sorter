@@ -2,12 +2,29 @@ import pytest
 import datetime
 import os
 import shutil
+from PIL import Image
 
 from photo_exif_metadata import PhotoExifMetadata
 
 def test_file_path():
     my_photo_metadata = PhotoExifMetadata("toto")
     assert my_photo_metadata._file_path == "toto"
+
+
+def test_read_write_without_exif(tmp_path) -> None:
+    file_path = tmp_path / "without-exif.jpg"
+    with Image.new("RGB", (8, 8), "red") as image:
+        image.save(file_path)
+
+    photo_writer = PhotoExifMetadata(str(file_path), auto_save=False)
+    assert photo_writer.get_artist() is None
+
+    photo_writer.set_artist("artist")
+    photo_writer.save()
+
+    photo_reader = PhotoExifMetadata(str(file_path), auto_save=False)
+    assert photo_reader.get_artist() == "artist"
+
 
 @pytest.fixture
 def test_config() -> str:
