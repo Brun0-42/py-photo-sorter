@@ -1,6 +1,6 @@
 # py-photo-arranger
 
-Python application to arrange photos based on meta data.
+Python application to sort photos based on meta data.
 
 ## Requirement
 
